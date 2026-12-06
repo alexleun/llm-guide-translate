@@ -3,3 +3,7 @@ langchain-community==0.2.17
 requests==2.32.3
 tqdm==4.66.4
 OpenCC==1.1.7
+beautifulsoup4>=4.12
+
+# Optional: EPUB conversion (tools/epub2txt.py)
+# unstructured[epub]>=0.15

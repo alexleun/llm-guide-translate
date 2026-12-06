@@ -1,5 +1,5 @@
 import os
-from langchain.document_loaders import UnstructuredEPubLoader
+from langchain_community.document_loaders import UnstructuredEPubLoader
 from tqdm import tqdm
 
 # Get all epub files in the current directory
