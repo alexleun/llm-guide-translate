@@ -1,9 +1,23 @@
-langchain==0.2.17
-langchain-community==0.2.17
+# Core app dependencies (main.py, tools/, downloaders/).
+#
+# langchain 0.2.x is not usable in the same .venv as the video-to-srt skill:
+# langchain-community 0.2.17 hard-pins numpy<2.0.0, and numpy 1.26 has no
+# Windows wheel for Python 3.13+, so pip builds it from source (MINGW-W64).
+# That numpy crashes during "import numpy" and takes faster-whisper down with
+# it. 0.3.x accepts numpy>=2.1 on Python 3.13+; verified with pip check plus
+# the imports used here (langchain.prompts, langchain.text_splitter,
+# langchain_community.document_loaders).
+langchain==0.3.27
+langchain-community==0.3.27
 requests==2.32.3
 tqdm==4.66.4
-OpenCC==1.1.7
+OpenCC==1.1.8
 beautifulsoup4>=4.12
+
+# ASR dependencies live in skills/video-to-srt/requirements.txt (av<19 and
+# numpy>=2.1 are deliberate there). When both are wanted in one .venv, install
+# them in a single solve so pip resolves numpy once:
+#   pip install --only-binary=:all: -r requirements.txt -r skills/video-to-srt/requirements.txt
 
 # Optional: EPUB conversion (tools/epub2txt.py)
 # unstructured[epub]>=0.15

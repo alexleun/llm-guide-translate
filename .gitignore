@@ -137,6 +137,7 @@ venv.bak/
 
 # mkdocs documentation
 /site
+/task
 
 # mypy
 .mypy_cache/
@@ -168,3 +169,8 @@ cython_debug/
 *.mp3
 *.m4a
 *.flac
+*.exe
+
+# Own files
+Trans2Chinese-backup.py
+web-context-downlod.py

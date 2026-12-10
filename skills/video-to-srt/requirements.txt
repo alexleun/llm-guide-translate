@@ -1,3 +1,18 @@
 faster-whisper>=1.2
 ctranslate2>=4.5
-av>=12
+# PyAV 19 removed the metadata_errors argument of av.open() that faster-whisper
+# 1.2.1 still passes, which fails every decode with
+# "open() got an unexpected keyword argument 'metadata_errors'".
+av>=12,<19
+# Force a binary wheel: a source-built numpy (MINGW-W64) crashes at import on
+# Python 3.14, and numpy <2 has no Windows wheel for it.
+numpy>=2.1
+# Optional, only for --device cuda on Windows: provides cublas64_12.dll in
+# .venv\Lib\site-packages\nvidia\cublas\bin, which transcribe_media.py adds to PATH.
+nvidia-cublas-cu12
+
+# Shared with the project requirements.txt: install both in one solve so numpy is
+# resolved once, e.g.
+#   pip install --only-binary=:all: -r requirements.txt -r skills/video-to-srt/requirements.txt
+# langchain 0.2.x pins numpy<2, which forces a source-built numpy that crashes
+# at import; the project requirements.txt now uses langchain 0.3.x for that reason.

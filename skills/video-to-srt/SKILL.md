@@ -20,6 +20,23 @@ python -c "import faster_whisper, ctranslate2, av; print('ok')"
 ffmpeg -version
 ```
 
+Any ffmpeg-readable input works, including audio-only files (`.mp3`, `.m4a`,
+`.wav`, `.aac`). The script extracts 16 kHz mono audio itself, so an audio file
+needs no pre-conversion and no separate script.
+
+Environment gotchas seen on Windows:
+
+- `open() got an unexpected keyword argument 'metadata_errors'` — PyAV 19
+  removed that argument and faster-whisper 1.2.1 still passes it. Install
+  `av<19`.
+- The run dies right after `Numpy built with MINGW-W64 ... CRASHES ARE TO BE
+  EXPECTED`, before any transcription. pip built numpy from source because no
+  wheel exists for that Python. Install a wheel:
+  `pip install --only-binary=:all: --upgrade "numpy>=2.1"`.
+- `Library cublas64_12.dll is not found` on `--device cuda` — install
+  `nvidia-cublas-cu12`; the script adds its `nvidia\cublas\bin` folder to PATH.
+  Older GPUs may reject `float16`; use `--compute-type int8`.
+
 2. **Transcribe** (use the Python that has faster-whisper):
 
 ```bash
